@@ -1,0 +1,9 @@
+# Obsidian 개인 상태 — 사람마다 다르고, 볼트를 열기만 해도 바뀐다.
+# 커밋하면 여는 사람마다 충돌이 난다.
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.trash/
+
+# macOS
+.DS_Store
