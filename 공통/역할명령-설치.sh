@@ -11,7 +11,10 @@ command -v claude >/dev/null || { echo "❌ claude(Claude Code) 가 없다" >&2;
 [ -d "$OBS/.git" ] || { echo "❌ $OBS 가 없다 (obs 를 ~/Desktop/obs 로 clone)" >&2; exit 1; }
 for p in titan unniclass titan-taiwan; do [ -d "$WS/$p" ] || echo "⚠️  $WS/$p 가 없다 — 경로 확인 (계속 진행)"; done
 C="$HOME/.claude"; mkdir -p "$C/roles" "$C/bin" "$C/commands" "$OBS/DAILY"
-BROWSER='`open "<url>"` (기본 브라우저)'; [ -d /Applications/Aside.app ] && BROWSER='`open -a Aside "<url>"`'
+# 로컬(localhost) 화면 = Chrome, 외부 사이트(Klaviyo 등) = Aside — 사장님 지시 2026-10-27. 앱이 없으면 기본 브라우저.
+LOCAL_B='`open "<url>"`'; [ -d "/Applications/Google Chrome.app" ] && LOCAL_B='`open -a "Google Chrome" "<url>"`'
+EXT_B='`open "<url>"`'; [ -d /Applications/Aside.app ] && EXT_B='`open -a Aside "<url>"`'
+BROWSER="로컬(localhost) 화면은 $LOCAL_B · Klaviyo 같은 외부 사이트만 $EXT_B"
 
 printf '이부장\n타이탄\n언니\n타이완\n' > "$C/roles/ROLES.txt"
 
