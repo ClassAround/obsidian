@@ -21,7 +21,7 @@ claude plugin marketplace add Leonxlnx/taste-skill  && claude plugin install tas
 - taste-skill 은 프로젝트 안에 `.taste-skill/`(방향 JSON·검사 스크린샷)을 만든다 → **커밋하지 않는다**. 각 저장소 .gitignore 추가는 사장 확인 대기
 
 ## 남은 것
-- 회사 맥미니에도 같은 설치·규칙 (그 컴퓨터 이부장 창에서)
+- ✅ 회사 맥미니(titan-royal-mac-mini, strategy_titan)에도 설치 완료 2026-10-30 — 플러그인 3개 · `~/.codex/skills` 3개 · 전역 CLAUDE.md·AGENTS.md 규칙(백업 `*.bak-ai-20261030`)
 - 매일 09시 자동 원고(writer.py)에 윤문 붙이기 — 원고당 claude 2~3회 추가, 사장 결정 대기
 
 ## 그 밖에 이 맥에 깐 것
