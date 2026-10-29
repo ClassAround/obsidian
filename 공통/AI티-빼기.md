@@ -18,7 +18,7 @@ claude plugin marketplace add Leonxlnx/taste-skill  && claude plugin install tas
 - 사장 결정: Impeccable · Emil Kowalski 디자인 스킬은 **설치 안 함**
 
 ## 산출물 주의
-- taste-skill 은 프로젝트 안에 `.taste-skill/`(방향 JSON·검사 스크린샷)을 만든다 → **커밋하지 않는다**. 각 저장소 .gitignore 추가는 사장 확인 대기
+- taste-skill 은 프로젝트 안에 `.taste-skill/`(방향 JSON·검사 스크린샷)을 만든다 → **커밋하지 않는다**. 두 맥 모두 전역 git 제외(`core.excludesFile`)에 넣음 (2026-10-30). 새 컴퓨터도 같이
 
 ## 남은 것
 - ✅ 회사 맥미니(titan-royal-mac-mini, strategy_titan)에도 설치 완료 2026-10-30 — 플러그인 3개 · `~/.codex/skills` 3개 · 전역 CLAUDE.md·AGENTS.md 규칙(백업 `*.bak-ai-20261030`)
