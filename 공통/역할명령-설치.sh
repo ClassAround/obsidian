@@ -14,7 +14,7 @@ C="$HOME/.claude"; mkdir -p "$C/roles" "$C/bin" "$C/commands" "$OBS/DAILY"
 # 로컬(localhost) 화면 = Chrome, 외부 사이트(Klaviyo 등) = Aside — 사장님 지시 2026-10-27. 앱이 없으면 기본 브라우저.
 LOCAL_B='`open "<url>"`'; [ -d "/Applications/Google Chrome.app" ] && LOCAL_B='`open -a "Google Chrome" "<url>"`'
 EXT_B='`open "<url>"`'; [ -d /Applications/Aside.app ] && EXT_B='`open -a Aside "<url>"`'
-BROWSER="로컬(localhost) 화면은 $LOCAL_B · Klaviyo 같은 외부 사이트만 $EXT_B"
+BROWSER="작업은 사장님 Chrome 프로필에서 \`mcp__claude-in-chrome__*\` (새 탭, 사장님 탭 그대로 — 2026-10-30 사장님 지시). 자동화 확인·검증만 별도 도구. 열어서 보여주기: 로컬 $LOCAL_B · 외부 사이트 $EXT_B. 🔴 자동화 도구가 /Applications/Google Chrome.app 을 직접 띄우면 사장님 Chrome 이 막힌다 — 별도 앱(Chrome for Testing)을 쓴다"
 
 printf '이부장\n타이탄\n언니\n타이완\n' > "$C/roles/ROLES.txt"
 
