@@ -15,7 +15,7 @@ claude plugin marketplace add epoko77-ai/im-not-ai  && claude plugin install hum
 claude plugin marketplace add Leonxlnx/taste-skill  && claude plugin install taste-skill@taste-skill       # 디자인 2.1.5
 ```
 - Codex: 위 플러그인 캐시에서 `~/.codex/skills/` 로 **복사**(humanizer · humanize-korean 은 플러그인의 `codex/skills/` 판 · design-taste-frontend). 플러그인이 업데이트돼도 Codex 쪽은 그대로
-- 사장 결정: Impeccable · Emil Kowalski 디자인 스킬은 **설치 안 함**
+- ~~Impeccable 설치 안 함~~ 2026-11-18 사장님 지시로 바뀜: impeccable·ui-ux-pro-max 도 설치(맥미니 Claude 플러그인 + `~/.codex/skills`). Emil Kowalski 는 여전히 안 함
 
 ## 산출물 주의
 - taste-skill 은 프로젝트 안에 `.taste-skill/`(방향 JSON·검사 스크린샷)을 만든다 → **커밋하지 않는다**. 두 맥 모두 전역 git 제외(`core.excludesFile`)에 넣음 (2026-10-30). 새 컴퓨터도 같이
