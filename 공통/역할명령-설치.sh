@@ -13,7 +13,7 @@ for p in titan unniclass titan-taiwan; do [ -d "$WS/$p" ] || echo "⚠️  $WS/$
 C="$HOME/.claude"; mkdir -p "$C/roles" "$C/bin" "$C/commands" "$OBS/DAILY"
 # 브라우저 = 에고라이트(ego lite) — 사장님 지시 2026-12-22. 설치 안 된 컴퓨터면 옛 방식(Chrome 확장) + 설치 안내.
 if [ -d "/Applications/ego lite.app" ]; then
-  BROWSER="모든 브라우저 작업은 에고라이트(ego lite) — 2026-12-22 사장님 지시. 시작 전에 \`ego-browser skill\` 을 실행해 안내대로(요약 뒤에도 다시). 로그인 서비스, 조작, 스크린샷, 검증 전부. 열어서 보여주기: \`open -a \"ego lite\" \"<url>\"\`. 사장님 탭 (user) 닫지 않기, 끝나면 task.finish. 비밀번호, 카드, 인증코드 입력 금지. claude-in-chrome, gstack 은 에고라이트가 안 될 때만"
+  BROWSER="모든 브라우저 작업은 에고라이트(ego lite) — 2026-12-22 사장님 지시. 시작 전에 \`ego-browser skill\` 을 실행해 안내대로(요약 뒤에도 다시). 로그인 서비스, 조작, 스크린샷, 검증 전부. 열어서 보여주기: \`open -a \"ego lite\" \"<url>\"\`. 사장님 탭 (user) 닫지 않기, 끝나면 task.finish. 비밀번호, 카드, 인증코드 입력 금지. claude-in-chrome, gstack, 숨은 Chrome 은 쓰지 않는다(예외: 준팍 앱과 June 봇의 Chrome for Testing). 에고라이트가 안 되면 멈추고 사장님께 말한다"
 else
   echo "⚠️  에고라이트(ego lite)가 없다. 설치하고 다시 돌리면 브라우저 규칙이 에고라이트로 바뀐다"
   BROWSER="에고라이트가 이 컴퓨터에 없다(사장님께 설치 요청). 그동안은 사장님 Chrome 프로필에서 \`mcp__claude-in-chrome__*\` (새 탭, 사장님 탭 그대로). 열어서 보여주기: \`open \"<url>\"\`"
