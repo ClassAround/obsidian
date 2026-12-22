@@ -11,10 +11,13 @@ command -v claude >/dev/null || { echo "❌ claude(Claude Code) 가 없다" >&2;
 [ -d "$OBS/.git" ] || { echo "❌ $OBS 가 없다 (obs 를 ~/Desktop/obs 로 clone)" >&2; exit 1; }
 for p in titan unniclass titan-taiwan; do [ -d "$WS/$p" ] || echo "⚠️  $WS/$p 가 없다 — 경로 확인 (계속 진행)"; done
 C="$HOME/.claude"; mkdir -p "$C/roles" "$C/bin" "$C/commands" "$OBS/DAILY"
-# 로컬(localhost) 화면 = Chrome, 외부 사이트(Klaviyo 등) = Aside — 사장님 지시 2026-10-27. 앱이 없으면 기본 브라우저.
-LOCAL_B='`open "<url>"`'; [ -d "/Applications/Google Chrome.app" ] && LOCAL_B='`open -a "Google Chrome" "<url>"`'
-EXT_B='`open "<url>"`'; [ -d /Applications/Aside.app ] && EXT_B='`open -a Aside "<url>"`'
-BROWSER="작업은 사장님 Chrome 프로필에서 \`mcp__claude-in-chrome__*\` (새 탭, 사장님 탭 그대로 — 2026-10-30 사장님 지시). 자동화 확인·검증만 별도 도구. 열어서 보여주기: 로컬 $LOCAL_B · 외부 사이트 $EXT_B. 🔴 자동화 도구가 /Applications/Google Chrome.app 을 직접 띄우면 사장님 Chrome 이 막힌다 — 별도 앱(Chrome for Testing)을 쓴다"
+# 브라우저 = 에고라이트(ego lite) — 사장님 지시 2026-12-22. 설치 안 된 컴퓨터면 옛 방식(Chrome 확장) + 설치 안내.
+if [ -d "/Applications/ego lite.app" ]; then
+  BROWSER="모든 브라우저 작업은 에고라이트(ego lite) — 2026-12-22 사장님 지시. 시작 전에 \`ego-browser skill\` 을 실행해 안내대로(요약 뒤에도 다시). 로그인 서비스, 조작, 스크린샷, 검증 전부. 열어서 보여주기: \`open -a \"ego lite\" \"<url>\"\`. 사장님 탭 (user) 닫지 않기, 끝나면 task.finish. 비밀번호, 카드, 인증코드 입력 금지. claude-in-chrome, gstack 은 에고라이트가 안 될 때만"
+else
+  echo "⚠️  에고라이트(ego lite)가 없다. 설치하고 다시 돌리면 브라우저 규칙이 에고라이트로 바뀐다"
+  BROWSER="에고라이트가 이 컴퓨터에 없다(사장님께 설치 요청). 그동안은 사장님 Chrome 프로필에서 \`mcp__claude-in-chrome__*\` (새 탭, 사장님 탭 그대로). 열어서 보여주기: \`open \"<url>\"\`"
+fi
 
 printf '이부장\n타이탄\n언니\n타이완\n' > "$C/roles/ROLES.txt"
 
