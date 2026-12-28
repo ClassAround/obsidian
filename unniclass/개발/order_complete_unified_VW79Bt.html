@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% if event.locale == "zh-cn" or event.locale == "zh-tw" %}付款完成{% else %}Your payment is complete{% endif %}</title>
+
+</head>
+<body style="margin:0;padding:0;background:#0b0b0c">
+{% if event.locale == "zh-cn" %}
+
+<!-- 미리보기 문구 (받은편지함에서 제목 옆에 보이는 한 줄) -->
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#0b0b0c;font-size:1px;line-height:1px">付款完成。您购买的内容都可以在“我的页面”查看。 &#847; &#847; &#847; &#847; &#847; &#847;</div>
+
+<table bgcolor="#0b0b0c" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#0b0b0c" width="100%">
+<tr><td align="center" style="padding:32px 12px">
+<table bgcolor="#141416" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:600px;max-width:600px;background:#141416;background-image:linear-gradient(180deg,#2e2645 0%,#1d1a27 28%,#141416 55%);border-radius:22px;overflow:hidden;border:1px solid #2a2733" width="600">
+
+
+<!-- 상단 로고 -->
+<tr><td align="center" style="padding:34px 44px 0">
+<img alt="UnniClass" src="https://cdn.klaviyomail.com/company/VsRJxS/images/1188ac28-e36b-41d0-853b-0eec03c03036.png" style="display:block;margin:0 auto;width:110px;height:auto;border:0" width="110">
+</td></tr>
+
+<!-- 1. 결제 완료 배지 + 제목 + 본문 (공통) -->
+<tr><td align="center" style="padding:26px 44px 0;font-family:'PingFang SC','Noto Sans SC','Microsoft YaHei',Inter,Helvetica,Arial,sans-serif">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation"><tr>
+<td style="background:#16302a;border:1px solid #2f6b5c;border-radius:999px;padding:6px 14px;font-size:11px;font-weight:700;letter-spacing:.14em;color:#9fe0c9">&#10003;&nbsp; 付款成功</td>
+</tr></table>
+<h1 style="margin:16px 0 10px;font-size:30px;line-height:1.25;font-weight:800;letter-spacing:-.02em;color:#ffffff">付款完成</h1>
+<p style="margin:0;font-size:15px;line-height:1.7;color:#a9a7b0">{% if first_name %}{{ first_name }}您好，{% endif %}您的付款已完成。<br>购买的内容现在就可以在“我的页面”查看。</p>
+</td></tr>
+
+<!-- 2. 주문 내역 (주문 데이터에서 자동으로 채움) -->
+<tr><td style="padding:28px 44px 0">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border:1px solid #2a2930;border-radius:14px;background:#18181b;font-family:'PingFang SC','Noto Sans SC','Microsoft YaHei',Inter,Helvetica,Arial,sans-serif" width="100%">
+<tr><td colspan="2" style="padding:16px 18px 6px">
+<div style="font-size:10.5px;font-weight:700;letter-spacing:.14em;color:#77757e">您的订单</div>
+</td></tr>
+
+
+<tr><td colspan="2" style="padding:6px 18px 14px;border-bottom:1px solid #26252b">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tr>
+<td valign="top" width="22" style="padding:3px 0;font-size:13px;font-weight:800;color:#9fe0c9">&#10003;</td>
+<td style="padding:2px 0;font-size:15px;font-weight:700;color:#ffffff">{{ event.courseTitle|default:"UnniClass" }}</td>
+</tr>
+</table>
+</td></tr>
+
+
+<tr>
+<td style="padding:12px 18px;border-bottom:1px solid #26252b;font-size:13px;color:#8d8b94;white-space:nowrap">状态</td>
+<td align="right" style="padding:12px 18px;border-bottom:1px solid #26252b;font-size:13px;font-weight:700;color:#9fe0c9">已付款 &#10003;</td>
+</tr>
+<tr>
+<td style="padding:12px 18px;border-bottom:1px solid #26252b;font-size:13px;color:#8d8b94;white-space:nowrap">付款金额</td>
+<td align="right" style="padding:12px 18px;border-bottom:1px solid #26252b;font-size:13px;font-weight:700;color:#ffffff">{{ event.amount|floatformat:2 }} {{ event.currency|default:"USD" }}</td>
+</tr>
+<tr>
+<td style="padding:12px 18px;border-bottom:1px solid #26252b;font-size:13px;color:#8d8b94;white-space:nowrap">付款日期</td>
+<td align="right" style="padding:12px 18px;border-bottom:1px solid #26252b;font-size:13px;color:#ffffff">{% now "Y年n月j日" %}</td>
+</tr>
+<tr>
+<td style="padding:12px 18px;font-size:13px;color:#8d8b94;white-space:nowrap">订单号</td>
+<td align="right" style="padding:12px 18px;font-family:'SFMono-Regular',Menlo,Consolas,monospace;font-size:12px;color:#c9c7cf;word-break:break-all">{{ event.orderId }}</td>
+</tr>
+</table>
+</td></tr>
+
+<!-- 3. 버튼 하나 (공통) -->
+<tr><td align="center" style="padding:28px 44px 0">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation"><tr>
+<td align="center" bgcolor="#e9d9f7" style="border-radius:999px;background:#e9d9f7;background-image:linear-gradient(90deg,#f6cdee,#cdd6fa)">
+<a href="{% if event.setPasswordUrl %}{{ event.setPasswordUrl }}{% else %}https://unniclass.com/zh-cn/login?redirectTo=%2Fzh-cn%2Fmypage{% endif %}" target="_blank" style="display:inline-block;padding:16px 44px;font-family:'PingFang SC','Noto Sans SC','Microsoft YaHei',Inter,Helvetica,Arial,sans-serif;font-size:16px;font-weight:800;color:#3b2f73;text-decoration:none;border-radius:999px">前往我的页面</a>
+</td>
+</tr></table>
+<p style="margin:12px 0 0;font-family:'PingFang SC','Noto Sans SC','Microsoft YaHei',Inter,Helvetica,Arial,sans-serif;font-size:12px;line-height:1.5;color:#6f6d76">按钮打不开？请复制这个链接： <a href="{% if event.setPasswordUrl %}{{ event.setPasswordUrl }}{% else %}https://unniclass.com/zh-cn/login?redirectTo=%2Fzh-cn%2Fmypage{% endif %}" target="_blank" style="color:#a9a7b0">{% if event.setPasswordUrl %}{{ event.setPasswordUrl }}{% else %}https://unniclass.com/zh-cn/login?redirectTo=%2Fzh-cn%2Fmypage{% endif %}</a></p>
+{% if not event.setPasswordUrl and event.tempPassword %}<p style="margin:14px 0 0;font-family:'PingFang SC','Noto Sans SC','Microsoft YaHei',Inter,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.6;color:#a9a7b0">临时密码: <span style="font-family:'SFMono-Regular',Menlo,Consolas,monospace;color:#ffffff">{{ event.tempPassword }}</span></p>{% endif %}
+</td></tr>
+
+<!-- 5. 문의처 + 푸터 (기존과 동일) -->
+<tr><td align="center" style="padding:36px 44px 34px;font-family:'PingFang SC','Noto Sans SC','Microsoft YaHei',Inter,Helvetica,Arial,sans-serif">
+<div style="border-top:1px solid #26252b;padding-top:26px;font-size:13px;line-height:1.6;color:#8d8b94">
+有问题吗？ <a href="mailto:support@unniclass.com" style="color:#d9cffb">support@unniclass.com</a><br>
+工作日 24 小时内回复。
+</div>
+<img alt="UnniClass" src="https://cdn.klaviyomail.com/company/VsRJxS/images/1188ac28-e36b-41d0-853b-0eec03c03036.png" style="display:block;margin:22px auto 0;width:96px;height:auto;border:0;opacity:.6" width="96">
+<div style="margin-top:14px;font-size:11px;line-height:1.6;color:#5f5d66">
+您收到这封邮件，是因为您在 UnniClass 购买了商品。<br>
+Titan Global Platforms, Inc. &copy;2026 UNNI CLASS. All rights reserved.<br>
+<span style="color:#77757e">{% unsubscribe %}</span>
+</div>
+</td></tr>
+
+</table>
+</td></tr>
+</table>
+{% elif event.locale == "zh-tw" %}
+
+<!-- 미리보기 문구 (받은편지함에서 제목 옆에 보이는 한 줄) -->
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#0b0b0c;font-size:1px;line-height:1px">付款完成。您購買的內容都可以在「我的頁面」查看。 &#847; &#847; &#847; &#847; &#847; &#847;</div>
+
+<table bgcolor="#0b0b0c" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#0b0b0c" width="100%">
+<tr><td align="center" style="padding:32px 12px">
+<table bgcolor="#141416" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:600px;max-width:600px;background:#141416;background-image:linear-gradient(180deg,#2e2645 0%,#1d1a27 28%,#141416 55%);border-radius:22px;overflow:hidden;border:1px solid #2a2733" width="600">
+
+
+<!-- 상단 로고 -->
+<tr><td align="center" style="padding:34px 44px 0">
+<img alt="UnniClass" src="https://cdn.klaviyomail.com/company/VsRJxS/images/1188ac28-e36b-41d0-853b-0eec03c03036.png" style="display:block;margin:0 auto;width:110px;height:auto;border:0" width="110">
+</td></tr>
+
+<!-- 1. 결제 완료 배지 + 제목 + 본문 (공통) -->
+<tr><td align="center" style="padding:26px 44px 0;font-family:'PingFang TC','Noto Sans TC','Microsoft JhengHei',Inter,Helvetica,Arial,sans-serif">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation"><tr>
+<td style="background:#16302a;border:1px solid #2f6b5c;border-radius:999px;padding:6px 14px;font-size:11px;font-weight:700;letter-spacing:.14em;color:#9fe0c9">&#10003;&nbsp; 付款完成</td>
+</tr></table>
+<h1 style="margin:16px 0 10px;font-size:30px;line-height:1.25;font-weight:800;letter-spacing:-.02em;color:#ffffff">付款完成</h1>
+<p style="margin:0;font-size:15px;line-height:1.7;color:#a9a7b0">{% if first_name %}{{ first_name }}您好，{% endif %}您的付款已完成。<br>購買的內容現在就可以在「我的頁面」查看。</p>
+</td></tr>
+
+<!-- 2. 주문 내역 (주문 데이터에서 자동으로 채움) -->
+<tr><td style="padding:28px 44px 0">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border:1px solid #2a2930;border-radius:14px;background:#18181b;font-family:'PingFang TC','Noto Sans TC','Microsoft JhengHei',Inter,Helvetica,Arial,sans-serif" width="100%">
+<tr><td colspan="2" style="padding:16px 18px 6px">
+<div style="font-size:10.5px;font-weight:700;letter-spacing:.14em;color:#77757e">您的訂單</div>
+</td></tr>
+
+
+<tr><td colspan="2" style="padding:6px 18px 14px;border-bottom:1px solid #26252b">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tr>
+<td valign="top" width="22" style="padding:3px 0;font-size:13px;font-weight:800;color:#9fe0c9">&#10003;</td>
+<td style="padding:2px 0;font-size:15px;font-weight:700;color:#ffffff">{{ event.courseTitle|default:"UnniClass" }}</td>
+</tr>
+</table>
+</td></tr>
+
+
+<tr>
+<td style="padding:12px 18px;border-bottom:1px solid #26252b;font-size:13px;color:#8d8b94;white-space:nowrap">狀態</td>
+<td align="right" style="padding:12px 18px;border-bottom:1px solid #26252b;font-size:13px;font-weight:700;color:#9fe0c9">已付款 &#10003;</td>
+</tr>
+<tr>
+<td style="padding:12px 18px;border-bottom:1px solid #26252b;font-size:13px;color:#8d8b94;white-space:nowrap">付款金額</td>
+<td align="right" style="padding:12px 18px;border-bottom:1px solid #26252b;font-size:13px;font-weight:700;color:#ffffff">{{ event.amount|floatformat:2 }} {{ event.currency|default:"USD" }}</td>
+</tr>
+<tr>
+<td style="padding:12px 18px;border-bottom:1px solid #26252b;font-size:13px;color:#8d8b94;white-space:nowrap">付款日期</td>
+<td align="right" style="padding:12px 18px;border-bottom:1px solid #26252b;font-size:13px;color:#ffffff">{% now "Y年n月j日" %}</td>
+</tr>
+<tr>
+<td style="padding:12px 18px;font-size:13px;color:#8d8b94;white-space:nowrap">訂單編號</td>
+<td align="right" style="padding:12px 18px;font-family:'SFMono-Regular',Menlo,Consolas,monospace;font-size:12px;color:#c9c7cf;word-break:break-all">{{ event.orderId }}</td>
+</tr>
+</table>
+</td></tr>
+
+<!-- 3. 버튼 하나 (공통) -->
+<tr><td align="center" style="padding:28px 44px 0">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation"><tr>
+<td align="center" bgcolor="#e9d9f7" style="border-radius:999px;background:#e9d9f7;background-image:linear-gradient(90deg,#f6cdee,#cdd6fa)">
+<a href="{% if event.setPasswordUrl %}{{ event.setPasswordUrl }}{% else %}https://unniclass.com/zh-tw/login?redirectTo=%2Fzh-tw%2Fmypage{% endif %}" target="_blank" style="display:inline-block;padding:16px 44px;font-family:'PingFang TC','Noto Sans TC','Microsoft JhengHei',Inter,Helvetica,Arial,sans-serif;font-size:16px;font-weight:800;color:#3b2f73;text-decoration:none;border-radius:999px">前往我的頁面</a>
+</td>
+</tr></table>
+<p style="margin:12px 0 0;font-family:'PingFang TC','Noto Sans TC','Microsoft JhengHei',Inter,Helvetica,Arial,sans-serif;font-size:12px;line-height:1.5;color:#6f6d76">按鈕打不開？請複製這個連結： <a href="{% if event.setPasswordUrl %}{{ event.setPasswordUrl }}{% else %}https://unniclass.com/zh-tw/login?redirectTo=%2Fzh-tw%2Fmypage{% endif %}" target="_blank" style="color:#a9a7b0">{% if event.setPasswordUrl %}{{ event.setPasswordUrl }}{% else %}https://unniclass.com/zh-tw/login?redirectTo=%2Fzh-tw%2Fmypage{% endif %}</a></p>
+{% if not event.setPasswordUrl and event.tempPassword %}<p style="margin:14px 0 0;font-family:'PingFang TC','Noto Sans TC','Microsoft JhengHei',Inter,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.6;color:#a9a7b0">臨時密碼: <span style="font-family:'SFMono-Regular',Menlo,Consolas,monospace;color:#ffffff">{{ event.tempPassword }}</span></p>{% endif %}
+</td></tr>
+
+<!-- 5. 문의처 + 푸터 (기존과 동일) -->
+<tr><td align="center" style="padding:36px 44px 34px;font-family:'PingFang TC','Noto Sans TC','Microsoft JhengHei',Inter,Helvetica,Arial,sans-serif">
+<div style="border-top:1px solid #26252b;padding-top:26px;font-size:13px;line-height:1.6;color:#8d8b94">
+有問題嗎？ <a href="mailto:support@unniclass.com" style="color:#d9cffb">support@unniclass.com</a><br>
+工作日 24 小時內回覆。
+</div>
+<img alt="UnniClass" src="https://cdn.klaviyomail.com/company/VsRJxS/images/1188ac28-e36b-41d0-853b-0eec03c03036.png" style="display:block;margin:22px auto 0;width:96px;height:auto;border:0;opacity:.6" width="96">
+<div style="margin-top:14px;font-size:11px;line-height:1.6;color:#5f5d66">
+您收到這封信，是因為您在 UnniClass 購買了商品。<br>
+Titan Global Platforms, Inc. &copy;2026 UNNI CLASS. All rights reserved.<br>
+<span style="color:#77757e">{% unsubscribe %}</span>
+</div>
+</td></tr>
+
+</table>
+</td></tr>
+</table>
+{% else %}
+
+<!-- 미리보기 문구 (받은편지함에서 제목 옆에 보이는 한 줄) -->
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#0b0b0c;font-size:1px;line-height:1px">Your payment is complete. You can find everything you purchased in My Page. &#847; &#847; &#847; &#847; &#847; &#847;</div>
+
+<table bgcolor="#0b0b0c" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#0b0b0c" width="100%">
+<tr><td align="center" style="padding:32px 12px">
+<table bgcolor="#141416" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:600px;max-width:600px;background:#141416;background-image:linear-gradient(180deg,#2e2645 0%,#1d1a27 28%,#141416 55%);border-radius:22px;overflow:hidden;border:1px solid #2a2733" width="600">
+
+
+<!-- 상단 로고 -->
+<tr><td align="center" style="padding:34px 44px 0">
+<img alt="UnniClass" src="https://cdn.klaviyomail.com/company/VsRJxS/images/1188ac28-e36b-41d0-853b-0eec03c03036.png" style="display:block;margin:0 auto;width:110px;height:auto;border:0" width="110">
+</td></tr>
+
+<!-- 1. 결제 완료 배지 + 제목 + 본문 (공통) -->
+<tr><td align="center" style="padding:26px 44px 0;font-family:Inter,Helvetica,Arial,sans-serif">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation"><tr>
+<td style="background:#16302a;border:1px solid #2f6b5c;border-radius:999px;padding:6px 14px;font-size:11px;font-weight:700;letter-spacing:.14em;color:#9fe0c9">&#10003;&nbsp; PAYMENT COMPLETE</td>
+</tr></table>
+<h1 style="margin:16px 0 10px;font-size:30px;line-height:1.25;font-weight:800;letter-spacing:-.02em;color:#ffffff">Your payment is complete</h1>
+<p style="margin:0;font-size:15px;line-height:1.7;color:#a9a7b0">{% if first_name %}Hi {{ first_name }}, your payment is complete.{% else %}Your payment is complete.{% endif %}<br>You can find everything you purchased in My Page right away.</p>
+</td></tr>
+
+<!-- 2. 주문 내역 (주문 데이터에서 자동으로 채움) -->
+<tr><td style="padding:28px 44px 0">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border:1px solid #2a2930;border-radius:14px;background:#18181b;font-family:Inter,Helvetica,Arial,sans-serif" width="100%">
+<tr><td colspan="2" style="padding:16px 18px 6px">
+<div style="font-size:10.5px;font-weight:700;letter-spacing:.14em;color:#77757e">YOUR ORDER</div>
+</td></tr>
+
+
+<tr><td colspan="2" style="padding:6px 18px 14px;border-bottom:1px solid #26252b">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tr>
+<td valign="top" width="22" style="padding:3px 0;font-size:13px;font-weight:800;color:#9fe0c9">&#10003;</td>
+<td style="padding:2px 0;font-size:15px;font-weight:700;color:#ffffff">{{ event.courseTitle|default:"UnniClass" }}</td>
+</tr>
+</table>
+</td></tr>
+
+
+<tr>
+<td style="padding:12px 18px;border-bottom:1px solid #26252b;font-size:13px;color:#8d8b94;white-space:nowrap">Status</td>
+<td align="right" style="padding:12px 18px;border-bottom:1px solid #26252b;font-size:13px;font-weight:700;color:#9fe0c9">Paid &#10003;</td>
+</tr>
+<tr>
+<td style="padding:12px 18px;border-bottom:1px solid #26252b;font-size:13px;color:#8d8b94;white-space:nowrap">Amount paid</td>
+<td align="right" style="padding:12px 18px;border-bottom:1px solid #26252b;font-size:13px;font-weight:700;color:#ffffff">{{ event.amount|floatformat:2 }} {{ event.currency|default:"USD" }}</td>
+</tr>
+<tr>
+<td style="padding:12px 18px;border-bottom:1px solid #26252b;font-size:13px;color:#8d8b94;white-space:nowrap">Payment date</td>
+<td align="right" style="padding:12px 18px;border-bottom:1px solid #26252b;font-size:13px;color:#ffffff">{{ event.orderDate }}</td>
+</tr>
+<tr>
+<td style="padding:12px 18px;font-size:13px;color:#8d8b94;white-space:nowrap">Order no.</td>
+<td align="right" style="padding:12px 18px;font-family:'SFMono-Regular',Menlo,Consolas,monospace;font-size:12px;color:#c9c7cf;word-break:break-all">{{ event.orderId }}</td>
+</tr>
+</table>
+</td></tr>
+
+<!-- 3. 버튼 하나 (공통) -->
+<tr><td align="center" style="padding:28px 44px 0">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation"><tr>
+<td align="center" bgcolor="#e9d9f7" style="border-radius:999px;background:#e9d9f7;background-image:linear-gradient(90deg,#f6cdee,#cdd6fa)">
+<a href="{% if event.setPasswordUrl %}{{ event.setPasswordUrl }}{% else %}https://unniclass.com/login?redirectTo=%2Fmypage{% endif %}" target="_blank" style="display:inline-block;padding:16px 44px;font-family:Inter,Helvetica,Arial,sans-serif;font-size:16px;font-weight:800;color:#3b2f73;text-decoration:none;border-radius:999px">Go to My Page</a>
+</td>
+</tr></table>
+<p style="margin:12px 0 0;font-family:Inter,Helvetica,Arial,sans-serif;font-size:12px;line-height:1.5;color:#6f6d76">Button not working? Copy this link: <a href="{% if event.setPasswordUrl %}{{ event.setPasswordUrl }}{% else %}https://unniclass.com/login?redirectTo=%2Fmypage{% endif %}" target="_blank" style="color:#a9a7b0">{% if event.setPasswordUrl %}{{ event.setPasswordUrl }}{% else %}https://unniclass.com/login?redirectTo=%2Fmypage{% endif %}</a></p>
+{% if not event.setPasswordUrl and event.tempPassword %}<p style="margin:14px 0 0;font-family:Inter,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.6;color:#a9a7b0">Temporary password: <span style="font-family:'SFMono-Regular',Menlo,Consolas,monospace;color:#ffffff">{{ event.tempPassword }}</span></p>{% endif %}
+</td></tr>
+
+<!-- 5. 문의처 + 푸터 (기존과 동일) -->
+<tr><td align="center" style="padding:36px 44px 34px;font-family:Inter,Helvetica,Arial,sans-serif">
+<div style="border-top:1px solid #26252b;padding-top:26px;font-size:13px;line-height:1.6;color:#8d8b94">
+Questions? <a href="mailto:support@unniclass.com" style="color:#d9cffb">support@unniclass.com</a><br>
+We reply within 24 hours on business days.
+</div>
+<img alt="UnniClass" src="https://cdn.klaviyomail.com/company/VsRJxS/images/1188ac28-e36b-41d0-853b-0eec03c03036.png" style="display:block;margin:22px auto 0;width:96px;height:auto;border:0;opacity:.6" width="96">
+<div style="margin-top:14px;font-size:11px;line-height:1.6;color:#5f5d66">
+You’re receiving this email because you made a purchase at UnniClass.<br>
+Titan Global Platforms, Inc. &copy;2026 UNNI CLASS. All rights reserved.<br>
+<span style="color:#77757e">{% unsubscribe %}</span>
+</div>
+</td></tr>
+
+</table>
+</td></tr>
+</table>
+{% endif %}
+</body>
+</html>
