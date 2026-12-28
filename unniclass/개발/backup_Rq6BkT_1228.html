@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta name="x-apple-disable-message-reformatting"/>
+<title>UnniClass — Order Confirmation</title>
+<!-- 번들 주문(event.productType == "bundle") = 디자이너 2026-10-28 주문 완료 메일 / 그 밖(강의) = 기존 Order Confirmation EN 그대로 --><style>table, td, a, p, h1 {
+    font-family: Arial, sans-serif !important
+    }</style></head><body>{% if event.locale == "zh-cn" %}<p>
+{% if event.productType == "bundle" %}
+<meta content="dark" name="color-scheme"/>
+<meta content="dark" name="supported-color-schemes"/>
+<!--[if mso]><style>table,td,a,p,h1{font-family:Arial,sans-serif !important;}</style><![endif]-->
+<meta content="light dark" name="color-scheme"/>
+<meta content="light dark" name="supported-color-schemes"/>
+{% endif %}
+
+</p>
+{% if event.productType == "bundle" %}
+<!-- preheader (hidden) -->
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#0b0b0c;font-size:1px;line-height:1px;">登录信息和订单收据都在这封邮件里，还有电子书买家专享的课程 59 折优惠券。 ͏ ͏ ͏ ͏ ͏ ͏</div>
+<table bgcolor="#0b0b0c" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#0b0b0c;" width="100%">
+<tr><td align="center" style="padding:32px 12px;">
+<table bgcolor="#141416" border="0" cellpadding="0" cellspacing="0" class="container" role="presentation" style="width:600px;max-width:600px;background:#141416;border-radius:22px;overflow:hidden;border:1px solid #2a2733;" width="600">
+<!-- HERO -->
+<tr><td style="padding:0;line-height:0;font-size:0;">
+<img alt="UnniClass · Order complete · your eBooks" src="https://cdn.klaviyomail.com/company/VsRJxS/images/a383548a-d6a1-4058-a5db-b83aa2ab8594.jpeg" style="display:block;width:100%;max-width:600px;height:auto;border:0;" width="600"/>
+</td></tr>
+<!-- HEADLINE -->
+<tr><td align="center" class="px" style="padding:6px 44px 0;font-family:Inter,Helvetica,Arial,sans-serif;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation"><tr>
+<td style="background:#16302a;border:1px solid #2f6b5c;border-radius:999px;padding:6px 14px;font-family:Inter,Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;color:#9fe0c9;">✓  付款成功</td>
+</tr></table>
+<h1 class="h1" style="margin:16px 0 10px;font-family:Inter,Helvetica,Arial,sans-serif;font-size:30px;line-height:1.2;font-weight:800;letter-spacing:-.02em;color:#ffffff;">您的 <span style="color:#e3d6fb;">{{ event.ebookCount|default:'' }} 本电子书</span> 已准备好</h1>
+<p style="margin:0;font-family:Inter,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.65;color:#a9a7b0;">{% if first_name %}{{ first_name }}，{% endif %}您好！付款已成功。{% if event.ebookCount %}全部 {{ event.ebookCount }} 本{% else %}所有{% endif %}电子书都在“我的页面”里，永久归您所有，随时都能阅读。</p>
+</td></tr>
+<!-- ORDER DETAILS -->
+<tr><td class="px" style="padding:28px 44px 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border:1px solid #2a2930;border-radius:14px;background:#18181b;font-family:Inter,Helvetica,Arial,sans-serif;" width="100%">
+<tr><td colspan="2" style="padding:16px 18px 14px;border-bottom:1px solid #26252b;">
+<div style="font-size:10.5px;font-weight:700;letter-spacing:.14em;color:#77757e;">您的订单</div>
+<div style="margin-top:6px;font-size:15.5px;font-weight:700;color:#ffffff;">{{ event.courseTitle|default:'UnniClass eBook Bundle' }}</div>
+<div style="margin-top:2px;font-size:13px;color:#8d8b94;">{{ event.ebookCount|default:'' }} 本电子书，PDF，立即下载</div>
+</td></tr>
+<tr>
+<td style="padding:12px 18px;border-bottom:1px solid #26252b;font-size:13px;color:#8d8b94;white-space:nowrap;">状态</td>
+<td align="right" style="padding:12px 18px;border-bottom:1px solid #26252b;font-size:13px;font-weight:700;color:#9fe0c9;">已付款 ✓</td>
+</tr>
+<tr>
+<td style="padding:12px 18px;border-bottom:1px solid #26252b;font-size:13px;color:#8d8b94;white-space:nowrap;">付款金额</td>
+<td align="right" style="padding:12px 18px;border-bottom:1px solid #26252b;font-size:13px;font-weight:700;color:#ffffff;">{{ event.amount|floatformat:2 }} {{ event.currency|default:"USD" }}</td>
+</tr>
+<tr>
+<td style="padding:12px 18px;border-bottom:1px solid #26252b;font-size:13px;color:#8d8b94;white-space:nowrap;">付款方式</td>
+<td align="right" style="padding:12px 18px;border-bottom:1px solid #26252b;font-size:13px;color:#ffffff;">Stripe{% if event.orderDate %}（{{ event.orderDate }}）{% endif %}</td>
+</tr>
+<tr>
+<td style="padding:12px 18px;font-size:13px;color:#8d8b94;">订单号</td>
+<td align="right" style="padding:12px 18px;font-family:'SFMono-Regular',Menlo,Consolas,monospace;font-size:12px;color:#c9c7cf;word-break:break-all;">{{ event.orderId }}</td>
+</tr>
+</table>
+</td></tr>
+
+    {% if event.setPasswordUrl %}
+    <!-- ACCOUNT: set password link -->
+<tr><td class="px" style="padding:16px 44px 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border:1px solid #4a4170;border-radius:14px;background:#1d1a2a;font-family:Inter,Helvetica,Arial,sans-serif;" width="100%">
+<tr><td style="padding:18px 20px;">
+<div style="font-size:10.5px;font-weight:700;letter-spacing:.14em;color:#d9cffb;">登录信息</div>
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="margin-top:10px;" width="100%">
+<tr>
+<td class="lbl" style="padding:4px 0;font-size:13px;color:#8d8b94;width:130px;">邮箱</td>
+<td class="em" style="padding:4px 0;font-size:14px;font-weight:600;color:#ffffff;word-break:break-all;"><a href="mailto:{{ person.email }}" style="color:#ffffff;text-decoration:none;">{{ person.email }}</a></td>
+</tr>
+</table>
+<div style="margin-top:10px;font-size:12.5px;line-height:1.55;color:#9a97a6;">账户已经开好了。设置一个密码就完成了。</div>
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="margin-top:14px;"><tr><td style="border-radius:999px;background:#ffffff;"><a href="{{ event.setPasswordUrl }}" style="display:inline-block;padding:11px 22px;font-size:14px;font-weight:700;color:#1d1a2a;text-decoration:none;">设置我的密码</a></td></tr></table>
+<div style="margin-top:10px;font-size:11.5px;line-height:1.55;color:#8d8b94;">此链接 7 天内有效。过期后，请在登录页点“忘记密码”。</div>
+</td></tr>
+</table>
+</td></tr>
+{% elif event.tempPassword %}
+    <!-- ACCOUNT -->
+<tr><td class="px" style="padding:16px 44px 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border:1px solid #4a4170;border-radius:14px;background:#1d1a2a;font-family:Inter,Helvetica,Arial,sans-serif;" width="100%">
+<tr><td style="padding:18px 20px;">
+<div style="font-size:10.5px;font-weight:700;letter-spacing:.14em;color:#d9cffb;">登录信息</div>
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="margin-top:10px;" width="100%">
+<tr>
+<td class="lbl" style="padding:4px 0;font-size:13px;color:#8d8b94;width:130px;">邮箱</td>
+<td class="em" style="padding:4px 0;font-size:14px;font-weight:600;color:#ffffff;word-break:break-all;"><a href="mailto:{{ person.email }}" style="color:#ffffff;text-decoration:none;">{{ person.email }}</a></td>
+</tr>
+<tr>
+<td style="padding:4px 0;font-size:13px;color:#8d8b94;">临时密码</td>
+<td style="padding:4px 0;font-family:'SFMono-Regular',Menlo,Consolas,monospace;font-size:17px;font-weight:700;letter-spacing:.12em;color:#ffffff;">{{ event.tempPassword }}</td>
+</tr>
+</table>
+<div style="margin-top:10px;font-size:12.5px;line-height:1.55;color:#9a97a6;">请用这个密码登录，再到“我的页面”设置您自己的密码。</div>
+</td></tr>
+</table>
+</td></tr>
+
+    {% endif %}
+    <!-- CTA -->
+<tr><td align="center" class="px" style="padding:26px 44px 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation"><tr>
+<td align="center" bgcolor="#e9d9f7" style="border-radius:999px;background:#e9d9f7;background-image:linear-gradient(90deg,#f6cdee,#cdd6fa);">
+<a href="https://unniclass.com/zh-cn/login?redirectTo=%2Fzh-cn%2Fmypage%3Ftab%3Debooks" style="display:inline-block;padding:16px 40px;font-family:Inter,Helvetica,Arial,sans-serif;font-size:16px;font-weight:800;color:#3b2f73;text-decoration:none;border-radius:999px;">登录我的页面</a>
+</td>
+</tr></table>
+<p style="margin:12px 0 0;font-family:Inter,Helvetica,Arial,sans-serif;font-size:12px;line-height:1.5;color:#6f6d76;">按钮打不开？请复制这个链接： <a href="https://unniclass.com/zh-cn/login?redirectTo=%2Fzh-cn%2Fmypage%3Ftab%3Debooks" style="color:#a9a7b0;">https://unniclass.com/zh-cn/login?redirectTo=%2Fzh-cn%2Fmypage%3Ftab%3Debooks</a></p>
+</td></tr>
+<!-- NEXT STEPS -->
+<tr><td class="px" style="padding:30px 44px 0;font-family:Inter,Helvetica,Arial,sans-serif;">
+<div style="border-top:1px solid #26252b;padding-top:24px;font-size:14px;font-weight:700;color:#ffffff;">如何获取电子书</div>
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="margin-top:12px;" width="100%">
+<tr>
+<td style="padding:5px 0;" valign="top" width="34"><div style="width:24px;height:24px;line-height:24px;border-radius:50%;background:#2a2540;color:#d9cffb;font-size:12px;font-weight:800;text-align:center;">1</div></td>
+<td style="padding:7px 0;font-size:13.5px;line-height:1.5;color:#a9a7b0;">{% if event.setPasswordUrl %}点上方的“设置我的密码”，设好您的密码。{% elif event.tempPassword %}用您的邮箱和临时密码登录。{% else %}用您的邮箱登录 UnniClass。{% endif %}</td>
+</tr>
+<tr>
+<td style="padding:5px 0;" valign="top" width="34"><div style="width:24px;height:24px;line-height:24px;border-radius:50%;background:#2a2540;color:#d9cffb;font-size:12px;font-weight:800;text-align:center;">2</div></td>
+<td style="padding:7px 0;font-size:13.5px;line-height:1.5;color:#a9a7b0;">打开 <b style="color:#ffffff;">我的页面中的“我的电子书”</b>.</td>
+</tr>
+<tr>
+<td style="padding:5px 0;" valign="top" width="34"><div style="width:24px;height:24px;line-height:24px;border-radius:50%;background:#2a2540;color:#d9cffb;font-size:12px;font-weight:800;text-align:center;">3</div></td>
+<td style="padding:7px 0;font-size:13.5px;line-height:1.5;color:#a9a7b0;">在手机、平板或电脑上下载任意 PDF。</td>
+</tr>
+</table>
+</td></tr>
+<!-- COUPON -->
+<tr><td class="px" style="padding:28px 44px 0;">
+<table bgcolor="#ecdff8" border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-radius:16px;background:#ecdff8;background-image:linear-gradient(115deg,#f9d9ef 0%,#e7defd 50%,#d6defb 100%);font-family:Inter,Helvetica,Arial,sans-serif;" width="100%">
+<tr>
+<td align="center" class="stack tk-l" style="padding:20px 8px;border-right:2px dashed #b9b0dc;color:#3b2f73;" valign="middle" width="150"><a href="https://unniclass.com/classes/complete-collection" style="color:#3b2f73;text-decoration:none;display:block;" target="_blank"><span style="font-size:52px;line-height:1;font-weight:900;letter-spacing:-.04em;">41</span><span style="font-size:22px;font-weight:800;">%</span>
+<div style="font-size:12px;font-weight:800;letter-spacing:.14em;margin-top:2px;">OFF</div></a>
+</td>
+<td class="stack tk-r" style="padding:18px 22px;color:#3b2f73;" valign="middle">
+<a href="https://unniclass.com/classes/complete-collection" style="color:#3b2f73;text-decoration:none;display:block;" target="_blank"><div style="font-size:11px;font-weight:700;letter-spacing:.12em;opacity:.7;">电子书买家专享</div>
+<div style="margin-top:4px;font-size:16px;font-weight:800;line-height:1.3;">UnniClass 课程优惠券</div></a>
+<table border="0" cellpadding="0" cellspacing="0" class="tk-btn" role="presentation" style="margin-top:10px;"><tr>
+<td bgcolor="#3b2f73" style="border-radius:999px;background:#3b2f73;padding:8px 16px;font-size:13px;font-weight:800;color:#ffffff;"><a href="https://unniclass.com/classes/complete-collection" style="color:#ffffff;text-decoration:none;display:inline-block;" target="_blank">领取 59 折优惠</a></td>
+</tr></table>
+</td>
+</tr>
+</table>
+</td></tr>
+<!-- FOOTER -->
+<tr><td align="center" class="px" style="padding:36px 44px 34px;font-family:Inter,Helvetica,Arial,sans-serif;">
+<div style="border-top:1px solid #26252b;padding-top:26px;font-size:13px;line-height:1.6;color:#8d8b94;">
+        有问题吗？ <a href="mailto:support@unniclass.com" style="color:#d9cffb;">support@unniclass.com</a><br/>
+        工作日 24 小时内回复。
+      </div>
+<img alt="UnniClass" src="https://cdn.klaviyomail.com/company/VsRJxS/images/1188ac28-e36b-41d0-853b-0eec03c03036.png" style="display:block;margin:22px auto 0;width:96px;height:auto;border:0;opacity:.6;" width="96"/>
+<div style="margin-top:14px;font-size:11px;line-height:1.6;color:#5f5d66;">
+        您收到这封邮件，是因为您在 UnniClass 购买了商品。<br/>
+        Titan Global Platforms, Inc. · ©2026 UNNI CLASS. All rights reserved.<br/>
+<span style="color:#77757e;">{% unsubscribe %}</span>
+</div>
+</td></tr>
+</table>
+</td></tr>
+</table>
+{% else %}
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">
+      报名完成，准备好了随时开始。
+    </div>
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="background-color:#F2EDE6;margin:0;padding:0;" width="100%">
+<tr>
+<td align="center" style="padding:40px 16px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:600px;max-width:600px;background-color:#F8F6F1;" width="600">
+<tr>
+<td align="center" style="padding:44px 48px 0 48px;">
+<p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:22px;letter-spacing:6px;color:#111111;text-transform:uppercase;">
+                  UnniClass
+                </p>
+<p style="margin:10px 0 0 0;font-family:Georgia,'Times New Roman',serif;font-size:11px;letter-spacing:3px;color:#D4A853;text-transform:uppercase;">
+                  韩式美妆课堂
+                </p>
+</td>
+</tr>
+<tr>
+<td style="padding:34px 48px 0 48px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tr>
+<td style="border-top:1px solid #E4DCD0;font-size:0;line-height:0;">
+                       
+                    </td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td style="padding:36px 48px 0 48px;">
+<p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:30px;line-height:1.35;color:#111111;">
+                  您的位置<br/>已经准备好了。
+                </p>
+<p style="margin:20px 0 0 0;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:15px;line-height:1.85;color:#4A443C;">
+                  {% if first_name %}{{ first_name }}，{% endif %}您的付款已成功。<br/>
+                  不用着急，课程会一直在这里等您。
+                </p>
+</td>
+</tr>
+<tr>
+<td style="padding:32px 48px 0 48px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="background-color:#F2EDE6;" width="100%">
+<tr>
+<td style="padding:26px 26px 8px 26px;">
+<p style="margin:0;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:10px;letter-spacing:2px;color:#8A8175;text-transform:uppercase;">
+                        课程
+                      </p>
+<p style="margin:6px 0 0 0;font-family:Georgia,'Times New Roman',serif;font-size:19px;line-height:1.5;color:#111111;">
+                        {{ event.courseTitle|default:"UnniClass enrollment" }}
+                      </p>
+</td>
+</tr>
+<tr>
+<td style="padding:14px 26px 0 26px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tr>
+<td style="border-top:1px solid #E4DCD0;font-size:0;line-height:0;">
+                             
+                          </td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td style="padding:16px 26px 0 26px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tr>
+<td style="padding-bottom:14px;" valign="top" width="50%">
+<p style="margin:0;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:10px;letter-spacing:2px;color:#8A8175;text-transform:uppercase;">
+                              金额
+                            </p>
+<p style="margin:5px 0 0 0;font-family:Georgia,'Times New Roman',serif;font-size:17px;color:#111111;">
+                              {{ event.amount|floatformat:2 }} {{ event.currency|default:"USD" }}
+                            </p>
+</td>
+<td style="padding-bottom:14px;" valign="top" width="50%">
+<p style="margin:0;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:10px;letter-spacing:2px;color:#8A8175;text-transform:uppercase;">
+                              付款方式
+                            </p>
+<p style="margin:5px 0 0 0;font-family:Georgia,'Times New Roman',serif;font-size:17px;color:#111111;">
+                              {{ event.paymentMethod|default:"PayPal"|title }}
+                            </p>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="padding-bottom:22px;" valign="top">
+<p style="margin:0;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:10px;letter-spacing:2px;color:#8A8175;text-transform:uppercase;">
+                              订单号
+                            </p>
+<p style="margin:5px 0 0 0;font-family:'Courier New',Courier,monospace;font-size:13px;color:#4A443C;word-break:break-all;">
+                              {{ event.orderId|default:"—" }}
+                            </p>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+            {% if event.setPasswordUrl %}
+<tr><td style="padding:32px 48px 0 48px;">
+<table cellpadding="0" cellspacing="0" role="presentation" width="100%"><tr><td style="background:#FBF3E3;border-radius:12px;padding:20px 24px;">
+<p style="margin:0 0 6px 0;font-family:-apple-system,Arial,sans-serif;font-size:10px;letter-spacing:2px;color:#8A6A1E;text-transform:uppercase;">您的账户</p>
+<p style="margin:0 0 14px 0;font-family:-apple-system,Arial,sans-serif;font-size:14px;line-height:1.6;color:#4A443C;">账户已经开好了。设置一个密码就完成了。</p>
+<table cellpadding="0" cellspacing="0" role="presentation"><tr><td style="border-radius:999px;background:#4A443C;"><a href="{{ event.setPasswordUrl }}" style="display:inline-block;padding:11px 22px;font-family:-apple-system,Arial,sans-serif;font-size:14px;font-weight:700;color:#ffffff;text-decoration:none;">设置我的密码</a></td></tr></table>
+<p style="margin:12px 0 0 0;font-family:-apple-system,Arial,sans-serif;font-size:12px;line-height:1.6;color:#6F6658;">此链接 7 天内有效。过期后，请在登录页点“忘记密码”。</p>
+</td></tr></table>
+</td></tr>
+{% elif event.tempPassword %}
+<tr><td style="padding:32px 48px 0 48px;">
+<table cellpadding="0" cellspacing="0" role="presentation" width="100%"><tr><td style="background:#FBF3E3;border-radius:12px;padding:20px 24px;">
+<p style="margin:0 0 6px 0;font-family:-apple-system,Arial,sans-serif;font-size:10px;letter-spacing:2px;color:#8A6A1E;text-transform:uppercase;">临时密码</p>
+<p style="margin:0 0 10px 0;font-family:Courier New,monospace;font-size:22px;letter-spacing:2px;color:#4A443C;">{{ event.tempPassword }}</p>
+<p style="margin:0;font-family:-apple-system,Arial,sans-serif;font-size:13px;line-height:1.6;color:#6F6658;">请用这个密码 <a href="https://unniclass.com/zh-cn/login?redirectTo=%2Fzh-cn%2Fmypage" style="color:#8A6A1E;">登录</a>，再到“我的页面”设置您自己的密码。</p>
+</td></tr></table>
+</td></tr>
+{% endif %}
+            <tr>
+<td align="center" style="padding:36px 48px 0 48px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation">
+<tr>
+<td align="center" bgcolor="#111111" style="background-color:#111111;"> <a href="https://unniclass.com/zh-cn/mypage" style="display:inline-block;padding:17px 46px;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:13px;letter-spacing:2px;color:#F8F6F1;text-decoration:none;text-transform:uppercase;" target="_blank">开始学习</a>
+</td>
+</tr>
+</table>
+<p style="margin:14px 0 0 0;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:12px;line-height:1.7;color:#8A8175;">
+                  之后随时可以从您的账户再次观看。
+                </p>
+</td>
+</tr>
+<tr>
+<td style="padding:36px 48px 0 48px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tr>
+<td style="border-top:1px solid #E4DCD0;font-size:0;line-height:0;">
+                       
+                    </td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td align="center" style="padding:26px 48px 44px 48px;">
+<p style="margin:0;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:12px;line-height:1.9;color:#8A8175;">
+                  有问题吗？
+                  <a href="mailto:support@unniclass.com" style="color:#111111;text-decoration:underline;">support@unniclass.com</a><br/>
+                  工作日 24 小时内回复。
+                </p>
+<p style="margin:20px 0 0 0;font-family:Georgia,'Times New Roman',serif;font-size:11px;letter-spacing:4px;color:#C4BBAD;text-transform:uppercase;">
+                  UnniClass
+                </p>
+<p style="margin:8px 0 0 0;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:11px;line-height:1.7;color:#C4BBAD;">
+                  这是一封确认订单的交易邮件。<br/>
+                  {% unsubscribe %}
+                </p>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+{% endif %}
+
+{% elif event.locale == "zh-tw" %}<p>
+{% if event.productType == "bundle" %}
+<meta content="dark" name="color-scheme"/>
+<meta content="dark" name="supported-color-schemes"/>
+<!--[if mso]><style>table,td,a,p,h1{font-family:Arial,sans-serif !important;}</style><![endif]-->
+<meta content="light dark" name="color-scheme"/>
+<meta content="light dark" name="supported-color-schemes"/>
+{% endif %}
+
+</p>
+{% if event.productType == "bundle" %}
+<!-- preheader (hidden) -->
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#0b0b0c;font-size:1px;line-height:1px;">登入資訊和訂單收據都在這封信裡，還有電子書買家專屬的課程 59 折優惠券。 ͏ ͏ ͏ ͏ ͏ ͏</div>
+<table bgcolor="#0b0b0c" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#0b0b0c;" width="100%">
+<tr><td align="center" style="padding:32px 12px;">
+<table bgcolor="#141416" border="0" cellpadding="0" cellspacing="0" class="container" role="presentation" style="width:600px;max-width:600px;background:#141416;border-radius:22px;overflow:hidden;border:1px solid #2a2733;" width="600">
+<!-- HERO -->
+<tr><td style="padding:0;line-height:0;font-size:0;">
+<img alt="UnniClass · Order complete · your eBooks" src="https://cdn.klaviyomail.com/company/VsRJxS/images/a383548a-d6a1-4058-a5db-b83aa2ab8594.jpeg" style="display:block;width:100%;max-width:600px;height:auto;border:0;" width="600"/>
+</td></tr>
+<!-- HEADLINE -->
+<tr><td align="center" class="px" style="padding:6px 44px 0;font-family:Inter,Helvetica,Arial,sans-serif;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation"><tr>
+<td style="background:#16302a;border:1px solid #2f6b5c;border-radius:999px;padding:6px 14px;font-family:Inter,Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;color:#9fe0c9;">✓  付款完成</td>
+</tr></table>
+<h1 class="h1" style="margin:16px 0 10px;font-family:Inter,Helvetica,Arial,sans-serif;font-size:30px;line-height:1.2;font-weight:800;letter-spacing:-.02em;color:#ffffff;">您的 <span style="color:#e3d6fb;">{{ event.ebookCount|default:'' }} 本電子書</span> 已準備好</h1>
+<p style="margin:0;font-family:Inter,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.65;color:#a9a7b0;">{% if first_name %}{{ first_name }}，{% endif %}您好！付款已完成。{% if event.ebookCount %}全部 {{ event.ebookCount }} 本{% else %}所有{% endif %}電子書都在「我的頁面」裡，永久屬於您，隨時都能閱讀。</p>
+</td></tr>
+<!-- ORDER DETAILS -->
+<tr><td class="px" style="padding:28px 44px 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border:1px solid #2a2930;border-radius:14px;background:#18181b;font-family:Inter,Helvetica,Arial,sans-serif;" width="100%">
+<tr><td colspan="2" style="padding:16px 18px 14px;border-bottom:1px solid #26252b;">
+<div style="font-size:10.5px;font-weight:700;letter-spacing:.14em;color:#77757e;">您的訂單</div>
+<div style="margin-top:6px;font-size:15.5px;font-weight:700;color:#ffffff;">{{ event.courseTitle|default:'UnniClass eBook Bundle' }}</div>
+<div style="margin-top:2px;font-size:13px;color:#8d8b94;">{{ event.ebookCount|default:'' }} 本電子書，PDF，立即下載</div>
+</td></tr>
+<tr>
+<td style="padding:12px 18px;border-bottom:1px solid #26252b;font-size:13px;color:#8d8b94;white-space:nowrap;">狀態</td>
+<td align="right" style="padding:12px 18px;border-bottom:1px solid #26252b;font-size:13px;font-weight:700;color:#9fe0c9;">已付款 ✓</td>
+</tr>
+<tr>
+<td style="padding:12px 18px;border-bottom:1px solid #26252b;font-size:13px;color:#8d8b94;white-space:nowrap;">付款金額</td>
+<td align="right" style="padding:12px 18px;border-bottom:1px solid #26252b;font-size:13px;font-weight:700;color:#ffffff;">{{ event.amount|floatformat:2 }} {{ event.currency|default:"USD" }}</td>
+</tr>
+<tr>
+<td style="padding:12px 18px;border-bottom:1px solid #26252b;font-size:13px;color:#8d8b94;white-space:nowrap;">付款方式</td>
+<td align="right" style="padding:12px 18px;border-bottom:1px solid #26252b;font-size:13px;color:#ffffff;">Stripe{% if event.orderDate %}（{{ event.orderDate }}）{% endif %}</td>
+</tr>
+<tr>
+<td style="padding:12px 18px;font-size:13px;color:#8d8b94;">訂單編號</td>
+<td align="right" style="padding:12px 18px;font-family:'SFMono-Regular',Menlo,Consolas,monospace;font-size:12px;color:#c9c7cf;word-break:break-all;">{{ event.orderId }}</td>
+</tr>
+</table>
+</td></tr>
+
+    {% if event.setPasswordUrl %}
+    <!-- ACCOUNT: set password link -->
+<tr><td class="px" style="padding:16px 44px 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border:1px solid #4a4170;border-radius:14px;background:#1d1a2a;font-family:Inter,Helvetica,Arial,sans-serif;" width="100%">
+<tr><td style="padding:18px 20px;">
+<div style="font-size:10.5px;font-weight:700;letter-spacing:.14em;color:#d9cffb;">登入資訊</div>
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="margin-top:10px;" width="100%">
+<tr>
+<td class="lbl" style="padding:4px 0;font-size:13px;color:#8d8b94;width:130px;">電子郵件</td>
+<td class="em" style="padding:4px 0;font-size:14px;font-weight:600;color:#ffffff;word-break:break-all;"><a href="mailto:{{ person.email }}" style="color:#ffffff;text-decoration:none;">{{ person.email }}</a></td>
+</tr>
+</table>
+<div style="margin-top:10px;font-size:12.5px;line-height:1.55;color:#9a97a6;">帳號已經開好了。設定一組密碼就完成了。</div>
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="margin-top:14px;"><tr><td style="border-radius:999px;background:#ffffff;"><a href="{{ event.setPasswordUrl }}" style="display:inline-block;padding:11px 22px;font-size:14px;font-weight:700;color:#1d1a2a;text-decoration:none;">設定我的密碼</a></td></tr></table>
+<div style="margin-top:10px;font-size:11.5px;line-height:1.55;color:#8d8b94;">此連結 7 天內有效。過期後，請在登入頁點「忘記密碼」。</div>
+</td></tr>
+</table>
+</td></tr>
+{% elif event.tempPassword %}
+    <!-- ACCOUNT -->
+<tr><td class="px" style="padding:16px 44px 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border:1px solid #4a4170;border-radius:14px;background:#1d1a2a;font-family:Inter,Helvetica,Arial,sans-serif;" width="100%">
+<tr><td style="padding:18px 20px;">
+<div style="font-size:10.5px;font-weight:700;letter-spacing:.14em;color:#d9cffb;">登入資訊</div>
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="margin-top:10px;" width="100%">
+<tr>
+<td class="lbl" style="padding:4px 0;font-size:13px;color:#8d8b94;width:130px;">電子郵件</td>
+<td class="em" style="padding:4px 0;font-size:14px;font-weight:600;color:#ffffff;word-break:break-all;"><a href="mailto:{{ person.email }}" style="color:#ffffff;text-decoration:none;">{{ person.email }}</a></td>
+</tr>
+<tr>
+<td style="padding:4px 0;font-size:13px;color:#8d8b94;">臨時密碼</td>
+<td style="padding:4px 0;font-family:'SFMono-Regular',Menlo,Consolas,monospace;font-size:17px;font-weight:700;letter-spacing:.12em;color:#ffffff;">{{ event.tempPassword }}</td>
+</tr>
+</table>
+<div style="margin-top:10px;font-size:12.5px;line-height:1.55;color:#9a97a6;">請用這組密碼登入，再到「我的頁面」設定您自己的密碼。</div>
+</td></tr>
+</table>
+</td></tr>
+
+    {% endif %}
+    <!-- CTA -->
+<tr><td align="center" class="px" style="padding:26px 44px 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation"><tr>
+<td align="center" bgcolor="#e9d9f7" style="border-radius:999px;background:#e9d9f7;background-image:linear-gradient(90deg,#f6cdee,#cdd6fa);">
+<a href="https://unniclass.com/zh-tw/login?redirectTo=%2Fzh-tw%2Fmypage%3Ftab%3Debooks" style="display:inline-block;padding:16px 40px;font-family:Inter,Helvetica,Arial,sans-serif;font-size:16px;font-weight:800;color:#3b2f73;text-decoration:none;border-radius:999px;">登入我的頁面</a>
+</td>
+</tr></table>
+<p style="margin:12px 0 0;font-family:Inter,Helvetica,Arial,sans-serif;font-size:12px;line-height:1.5;color:#6f6d76;">按鈕打不開？請複製這個連結： <a href="https://unniclass.com/zh-tw/login?redirectTo=%2Fzh-tw%2Fmypage%3Ftab%3Debooks" style="color:#a9a7b0;">https://unniclass.com/zh-tw/login?redirectTo=%2Fzh-tw%2Fmypage%3Ftab%3Debooks</a></p>
+</td></tr>
+<!-- NEXT STEPS -->
+<tr><td class="px" style="padding:30px 44px 0;font-family:Inter,Helvetica,Arial,sans-serif;">
+<div style="border-top:1px solid #26252b;padding-top:24px;font-size:14px;font-weight:700;color:#ffffff;">如何取得電子書</div>
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="margin-top:12px;" width="100%">
+<tr>
+<td style="padding:5px 0;" valign="top" width="34"><div style="width:24px;height:24px;line-height:24px;border-radius:50%;background:#2a2540;color:#d9cffb;font-size:12px;font-weight:800;text-align:center;">1</div></td>
+<td style="padding:7px 0;font-size:13.5px;line-height:1.5;color:#a9a7b0;">{% if event.setPasswordUrl %}點上方的「設定我的密碼」，設好您的密碼。{% elif event.tempPassword %}用您的電子郵件和臨時密碼登入。{% else %}用您的電子郵件登入 UnniClass。{% endif %}</td>
+</tr>
+<tr>
+<td style="padding:5px 0;" valign="top" width="34"><div style="width:24px;height:24px;line-height:24px;border-radius:50%;background:#2a2540;color:#d9cffb;font-size:12px;font-weight:800;text-align:center;">2</div></td>
+<td style="padding:7px 0;font-size:13.5px;line-height:1.5;color:#a9a7b0;">打開 <b style="color:#ffffff;">我的頁面中的「我的電子書」</b>.</td>
+</tr>
+<tr>
+<td style="padding:5px 0;" valign="top" width="34"><div style="width:24px;height:24px;line-height:24px;border-radius:50%;background:#2a2540;color:#d9cffb;font-size:12px;font-weight:800;text-align:center;">3</div></td>
+<td style="padding:7px 0;font-size:13.5px;line-height:1.5;color:#a9a7b0;">在手機、平板或電腦上下載任一 PDF。</td>
+</tr>
+</table>
+</td></tr>
+<!-- COUPON -->
+<tr><td class="px" style="padding:28px 44px 0;">
+<table bgcolor="#ecdff8" border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-radius:16px;background:#ecdff8;background-image:linear-gradient(115deg,#f9d9ef 0%,#e7defd 50%,#d6defb 100%);font-family:Inter,Helvetica,Arial,sans-serif;" width="100%">
+<tr>
+<td align="center" class="stack tk-l" style="padding:20px 8px;border-right:2px dashed #b9b0dc;color:#3b2f73;" valign="middle" width="150"><a href="https://unniclass.com/classes/complete-collection" style="color:#3b2f73;text-decoration:none;display:block;" target="_blank"><span style="font-size:52px;line-height:1;font-weight:900;letter-spacing:-.04em;">41</span><span style="font-size:22px;font-weight:800;">%</span>
+<div style="font-size:12px;font-weight:800;letter-spacing:.14em;margin-top:2px;">OFF</div></a>
+</td>
+<td class="stack tk-r" style="padding:18px 22px;color:#3b2f73;" valign="middle">
+<a href="https://unniclass.com/classes/complete-collection" style="color:#3b2f73;text-decoration:none;display:block;" target="_blank"><div style="font-size:11px;font-weight:700;letter-spacing:.12em;opacity:.7;">電子書買家專屬</div>
+<div style="margin-top:4px;font-size:16px;font-weight:800;line-height:1.3;">UnniClass 課程優惠券</div></a>
+<table border="0" cellpadding="0" cellspacing="0" class="tk-btn" role="presentation" style="margin-top:10px;"><tr>
+<td bgcolor="#3b2f73" style="border-radius:999px;background:#3b2f73;padding:8px 16px;font-size:13px;font-weight:800;color:#ffffff;"><a href="https://unniclass.com/classes/complete-collection" style="color:#ffffff;text-decoration:none;display:inline-block;" target="_blank">領取 59 折優惠</a></td>
+</tr></table>
+</td>
+</tr>
+</table>
+</td></tr>
+<!-- FOOTER -->
+<tr><td align="center" class="px" style="padding:36px 44px 34px;font-family:Inter,Helvetica,Arial,sans-serif;">
+<div style="border-top:1px solid #26252b;padding-top:26px;font-size:13px;line-height:1.6;color:#8d8b94;">
+        有問題嗎？ <a href="mailto:support@unniclass.com" style="color:#d9cffb;">support@unniclass.com</a><br/>
+        工作日 24 小時內回覆。
+      </div>
+<img alt="UnniClass" src="https://cdn.klaviyomail.com/company/VsRJxS/images/1188ac28-e36b-41d0-853b-0eec03c03036.png" style="display:block;margin:22px auto 0;width:96px;height:auto;border:0;opacity:.6;" width="96"/>
+<div style="margin-top:14px;font-size:11px;line-height:1.6;color:#5f5d66;">
+        您收到這封信，是因為您在 UnniClass 購買了商品。<br/>
+        Titan Global Platforms, Inc. · ©2026 UNNI CLASS. All rights reserved.<br/>
+<span style="color:#77757e;">{% unsubscribe %}</span>
+</div>
+</td></tr>
+</table>
+</td></tr>
+</table>
+{% else %}
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">
+      報名完成，準備好了隨時開始。
+    </div>
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="background-color:#F2EDE6;margin:0;padding:0;" width="100%">
+<tr>
+<td align="center" style="padding:40px 16px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:600px;max-width:600px;background-color:#F8F6F1;" width="600">
+<tr>
+<td align="center" style="padding:44px 48px 0 48px;">
+<p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:22px;letter-spacing:6px;color:#111111;text-transform:uppercase;">
+                  UnniClass
+                </p>
+<p style="margin:10px 0 0 0;font-family:Georgia,'Times New Roman',serif;font-size:11px;letter-spacing:3px;color:#D4A853;text-transform:uppercase;">
+                  韓系美妝課堂
+                </p>
+</td>
+</tr>
+<tr>
+<td style="padding:34px 48px 0 48px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tr>
+<td style="border-top:1px solid #E4DCD0;font-size:0;line-height:0;">
+                       
+                    </td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td style="padding:36px 48px 0 48px;">
+<p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:30px;line-height:1.35;color:#111111;">
+                  您的位置<br/>已經準備好了。
+                </p>
+<p style="margin:20px 0 0 0;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:15px;line-height:1.85;color:#4A443C;">
+                  {% if first_name %}{{ first_name }}，{% endif %}您的付款已完成。<br/>
+                  不用急，課程會一直在這裡等您。
+                </p>
+</td>
+</tr>
+<tr>
+<td style="padding:32px 48px 0 48px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="background-color:#F2EDE6;" width="100%">
+<tr>
+<td style="padding:26px 26px 8px 26px;">
+<p style="margin:0;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:10px;letter-spacing:2px;color:#8A8175;text-transform:uppercase;">
+                        課程
+                      </p>
+<p style="margin:6px 0 0 0;font-family:Georgia,'Times New Roman',serif;font-size:19px;line-height:1.5;color:#111111;">
+                        {{ event.courseTitle|default:"UnniClass enrollment" }}
+                      </p>
+</td>
+</tr>
+<tr>
+<td style="padding:14px 26px 0 26px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tr>
+<td style="border-top:1px solid #E4DCD0;font-size:0;line-height:0;">
+                             
+                          </td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td style="padding:16px 26px 0 26px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tr>
+<td style="padding-bottom:14px;" valign="top" width="50%">
+<p style="margin:0;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:10px;letter-spacing:2px;color:#8A8175;text-transform:uppercase;">
+                              金額
+                            </p>
+<p style="margin:5px 0 0 0;font-family:Georgia,'Times New Roman',serif;font-size:17px;color:#111111;">
+                              {{ event.amount|floatformat:2 }} {{ event.currency|default:"USD" }}
+                            </p>
+</td>
+<td style="padding-bottom:14px;" valign="top" width="50%">
+<p style="margin:0;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:10px;letter-spacing:2px;color:#8A8175;text-transform:uppercase;">
+                              付款方式
+                            </p>
+<p style="margin:5px 0 0 0;font-family:Georgia,'Times New Roman',serif;font-size:17px;color:#111111;">
+                              {{ event.paymentMethod|default:"PayPal"|title }}
+                            </p>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="padding-bottom:22px;" valign="top">
+<p style="margin:0;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:10px;letter-spacing:2px;color:#8A8175;text-transform:uppercase;">
+                              訂單編號
+                            </p>
+<p style="margin:5px 0 0 0;font-family:'Courier New',Courier,monospace;font-size:13px;color:#4A443C;word-break:break-all;">
+                              {{ event.orderId|default:"—" }}
+                            </p>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+            {% if event.setPasswordUrl %}
+<tr><td style="padding:32px 48px 0 48px;">
+<table cellpadding="0" cellspacing="0" role="presentation" width="100%"><tr><td style="background:#FBF3E3;border-radius:12px;padding:20px 24px;">
+<p style="margin:0 0 6px 0;font-family:-apple-system,Arial,sans-serif;font-size:10px;letter-spacing:2px;color:#8A6A1E;text-transform:uppercase;">您的帳號</p>
+<p style="margin:0 0 14px 0;font-family:-apple-system,Arial,sans-serif;font-size:14px;line-height:1.6;color:#4A443C;">帳號已經開好了。設定一組密碼就完成了。</p>
+<table cellpadding="0" cellspacing="0" role="presentation"><tr><td style="border-radius:999px;background:#4A443C;"><a href="{{ event.setPasswordUrl }}" style="display:inline-block;padding:11px 22px;font-family:-apple-system,Arial,sans-serif;font-size:14px;font-weight:700;color:#ffffff;text-decoration:none;">設定我的密碼</a></td></tr></table>
+<p style="margin:12px 0 0 0;font-family:-apple-system,Arial,sans-serif;font-size:12px;line-height:1.6;color:#6F6658;">此連結 7 天內有效。過期後，請在登入頁點「忘記密碼」。</p>
+</td></tr></table>
+</td></tr>
+{% elif event.tempPassword %}
+<tr><td style="padding:32px 48px 0 48px;">
+<table cellpadding="0" cellspacing="0" role="presentation" width="100%"><tr><td style="background:#FBF3E3;border-radius:12px;padding:20px 24px;">
+<p style="margin:0 0 6px 0;font-family:-apple-system,Arial,sans-serif;font-size:10px;letter-spacing:2px;color:#8A6A1E;text-transform:uppercase;">臨時密碼</p>
+<p style="margin:0 0 10px 0;font-family:Courier New,monospace;font-size:22px;letter-spacing:2px;color:#4A443C;">{{ event.tempPassword }}</p>
+<p style="margin:0;font-family:-apple-system,Arial,sans-serif;font-size:13px;line-height:1.6;color:#6F6658;">請用這組密碼 <a href="https://unniclass.com/zh-tw/login?redirectTo=%2Fzh-tw%2Fmypage" style="color:#8A6A1E;">登入</a>，再到「我的頁面」設定您自己的密碼。</p>
+</td></tr></table>
+</td></tr>
+{% endif %}
+            <tr>
+<td align="center" style="padding:36px 48px 0 48px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation">
+<tr>
+<td align="center" bgcolor="#111111" style="background-color:#111111;"> <a href="https://unniclass.com/zh-tw/mypage" style="display:inline-block;padding:17px 46px;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:13px;letter-spacing:2px;color:#F8F6F1;text-decoration:none;text-transform:uppercase;" target="_blank">開始上課</a>
+</td>
+</tr>
+</table>
+<p style="margin:14px 0 0 0;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:12px;line-height:1.7;color:#8A8175;">
+                  之後隨時可以從您的帳號再次觀看。
+                </p>
+</td>
+</tr>
+<tr>
+<td style="padding:36px 48px 0 48px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tr>
+<td style="border-top:1px solid #E4DCD0;font-size:0;line-height:0;">
+                       
+                    </td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td align="center" style="padding:26px 48px 44px 48px;">
+<p style="margin:0;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:12px;line-height:1.9;color:#8A8175;">
+                  有問題嗎？
+                  <a href="mailto:support@unniclass.com" style="color:#111111;text-decoration:underline;">support@unniclass.com</a><br/>
+                  工作日 24 小時內回覆。
+                </p>
+<p style="margin:20px 0 0 0;font-family:Georgia,'Times New Roman',serif;font-size:11px;letter-spacing:4px;color:#C4BBAD;text-transform:uppercase;">
+                  UnniClass
+                </p>
+<p style="margin:8px 0 0 0;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:11px;line-height:1.7;color:#C4BBAD;">
+                  這是一封確認訂單的交易信件。<br/>
+                  {% unsubscribe %}
+                </p>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+{% endif %}
+
+{% else %}<p>
+{% if event.productType == "bundle" %}
+<meta content="dark" name="color-scheme"/>
+<meta content="dark" name="supported-color-schemes"/>
+<!--[if mso]><style>table,td,a,p,h1{font-family:Arial,sans-serif !important;}</style><![endif]-->
+<meta content="light dark" name="color-scheme"/>
+<meta content="light dark" name="supported-color-schemes"/>
+{% endif %}
+
+</p>
+{% if event.productType == "bundle" %}
+<!-- preheader (hidden) -->
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#0b0b0c;font-size:1px;line-height:1px;">Your login details and order receipt are inside. Plus a 41% class coupon, just for eBook buyers. ͏ ͏ ͏ ͏ ͏ ͏</div>
+<table bgcolor="#0b0b0c" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#0b0b0c;" width="100%">
+<tr><td align="center" style="padding:32px 12px;">
+<table bgcolor="#141416" border="0" cellpadding="0" cellspacing="0" class="container" role="presentation" style="width:600px;max-width:600px;background:#141416;border-radius:22px;overflow:hidden;border:1px solid #2a2733;" width="600">
+<!-- HERO -->
+<tr><td style="padding:0;line-height:0;font-size:0;">
+<img alt="UnniClass · Order complete · your eBooks" src="https://cdn.klaviyomail.com/company/VsRJxS/images/a383548a-d6a1-4058-a5db-b83aa2ab8594.jpeg" style="display:block;width:100%;max-width:600px;height:auto;border:0;" width="600"/>
+</td></tr>
+<!-- HEADLINE -->
+<tr><td align="center" class="px" style="padding:6px 44px 0;font-family:Inter,Helvetica,Arial,sans-serif;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation"><tr>
+<td style="background:#16302a;border:1px solid #2f6b5c;border-radius:999px;padding:6px 14px;font-family:Inter,Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;color:#9fe0c9;">✓  PAYMENT COMPLETE</td>
+</tr></table>
+<h1 class="h1" style="margin:16px 0 10px;font-family:Inter,Helvetica,Arial,sans-serif;font-size:30px;line-height:1.2;font-weight:800;letter-spacing:-.02em;color:#ffffff;">Your <span style="color:#e3d6fb;">{{ event.ebookCount|default:'' }} eBooks</span> are ready</h1>
+<p style="margin:0;font-family:Inter,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.65;color:#a9a7b0;">Hi {{ first_name|default:'there' }}, your payment went through. All {{ event.ebookCount|default:'your' }} eBooks are waiting in My Page, and they’re yours to keep. Read them whenever you like.</p>
+</td></tr>
+<!-- ORDER DETAILS -->
+<tr><td class="px" style="padding:28px 44px 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border:1px solid #2a2930;border-radius:14px;background:#18181b;font-family:Inter,Helvetica,Arial,sans-serif;" width="100%">
+<tr><td colspan="2" style="padding:16px 18px 14px;border-bottom:1px solid #26252b;">
+<div style="font-size:10.5px;font-weight:700;letter-spacing:.14em;color:#77757e;">YOUR ORDER</div>
+<div style="margin-top:6px;font-size:15.5px;font-weight:700;color:#ffffff;">{{ event.courseTitle|default:'UnniClass eBook Bundle' }}</div>
+<div style="margin-top:2px;font-size:13px;color:#8d8b94;">{{ event.ebookCount|default:'' }} eBooks · PDF · instant download</div>
+</td></tr>
+<tr>
+<td style="padding:12px 18px;border-bottom:1px solid #26252b;font-size:13px;color:#8d8b94;white-space:nowrap;">Status</td>
+<td align="right" style="padding:12px 18px;border-bottom:1px solid #26252b;font-size:13px;font-weight:700;color:#9fe0c9;">Paid ✓</td>
+</tr>
+<tr>
+<td style="padding:12px 18px;border-bottom:1px solid #26252b;font-size:13px;color:#8d8b94;white-space:nowrap;">Amount paid</td>
+<td align="right" style="padding:12px 18px;border-bottom:1px solid #26252b;font-size:13px;font-weight:700;color:#ffffff;">{{ event.amount|floatformat:2 }} {{ event.currency|default:"USD" }}</td>
+</tr>
+<tr>
+<td style="padding:12px 18px;border-bottom:1px solid #26252b;font-size:13px;color:#8d8b94;white-space:nowrap;">Payment</td>
+<td align="right" style="padding:12px 18px;border-bottom:1px solid #26252b;font-size:13px;color:#ffffff;">Stripe{% if event.orderDate %} · {{ event.orderDate }}{% endif %}</td>
+</tr>
+<tr>
+<td style="padding:12px 18px;font-size:13px;color:#8d8b94;">Order no.</td>
+<td align="right" style="padding:12px 18px;font-family:'SFMono-Regular',Menlo,Consolas,monospace;font-size:12px;color:#c9c7cf;word-break:break-all;">{{ event.orderId }}</td>
+</tr>
+</table>
+</td></tr>
+
+    {% if event.setPasswordUrl %}
+    <!-- ACCOUNT: set password link -->
+<tr><td class="px" style="padding:16px 44px 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border:1px solid #4a4170;border-radius:14px;background:#1d1a2a;font-family:Inter,Helvetica,Arial,sans-serif;" width="100%">
+<tr><td style="padding:18px 20px;">
+<div style="font-size:10.5px;font-weight:700;letter-spacing:.14em;color:#d9cffb;">YOUR LOGIN</div>
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="margin-top:10px;" width="100%">
+<tr>
+<td class="lbl" style="padding:4px 0;font-size:13px;color:#8d8b94;width:130px;">Email</td>
+<td class="em" style="padding:4px 0;font-size:14px;font-weight:600;color:#ffffff;word-break:break-all;"><a href="mailto:{{ person.email }}" style="color:#ffffff;text-decoration:none;">{{ person.email }}</a></td>
+</tr>
+</table>
+<div style="margin-top:10px;font-size:12.5px;line-height:1.55;color:#9a97a6;">Your account is ready. Choose a password to finish setting it up.</div>
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="margin-top:14px;"><tr><td style="border-radius:999px;background:#ffffff;"><a href="{{ event.setPasswordUrl }}" style="display:inline-block;padding:11px 22px;font-size:14px;font-weight:700;color:#1d1a2a;text-decoration:none;">Set my password</a></td></tr></table>
+<div style="margin-top:10px;font-size:11.5px;line-height:1.55;color:#8d8b94;">This link works for 7 days. If it expires, use Forgot password on the login page.</div>
+</td></tr>
+</table>
+</td></tr>
+{% elif event.tempPassword %}
+    <!-- ACCOUNT -->
+<tr><td class="px" style="padding:16px 44px 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border:1px solid #4a4170;border-radius:14px;background:#1d1a2a;font-family:Inter,Helvetica,Arial,sans-serif;" width="100%">
+<tr><td style="padding:18px 20px;">
+<div style="font-size:10.5px;font-weight:700;letter-spacing:.14em;color:#d9cffb;">YOUR LOGIN</div>
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="margin-top:10px;" width="100%">
+<tr>
+<td class="lbl" style="padding:4px 0;font-size:13px;color:#8d8b94;width:130px;">Email</td>
+<td class="em" style="padding:4px 0;font-size:14px;font-weight:600;color:#ffffff;word-break:break-all;"><a href="mailto:{{ person.email }}" style="color:#ffffff;text-decoration:none;">{{ person.email }}</a></td>
+</tr>
+<tr>
+<td style="padding:4px 0;font-size:13px;color:#8d8b94;">Temporary password</td>
+<td style="padding:4px 0;font-family:'SFMono-Regular',Menlo,Consolas,monospace;font-size:17px;font-weight:700;letter-spacing:.12em;color:#ffffff;">{{ event.tempPassword }}</td>
+</tr>
+</table>
+<div style="margin-top:10px;font-size:12.5px;line-height:1.55;color:#9a97a6;">Log in with this password, then set your own from My Page.</div>
+</td></tr>
+</table>
+</td></tr>
+
+    {% endif %}
+    <!-- CTA -->
+<tr><td align="center" class="px" style="padding:26px 44px 0;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation"><tr>
+<td align="center" bgcolor="#e9d9f7" style="border-radius:999px;background:#e9d9f7;background-image:linear-gradient(90deg,#f6cdee,#cdd6fa);">
+<a href="https://unniclass.com/login?redirectTo=%2Fmypage%3Ftab%3Debooks" style="display:inline-block;padding:16px 40px;font-family:Inter,Helvetica,Arial,sans-serif;font-size:16px;font-weight:800;color:#3b2f73;text-decoration:none;border-radius:999px;">Log in to My Page →</a>
+</td>
+</tr></table>
+<p style="margin:12px 0 0;font-family:Inter,Helvetica,Arial,sans-serif;font-size:12px;line-height:1.5;color:#6f6d76;">Button not working? Copy this link: <a href="https://unniclass.com/login?redirectTo=%2Fmypage%3Ftab%3Debooks" style="color:#a9a7b0;">https://unniclass.com/login?redirectTo=%2Fmypage%3Ftab%3Debooks</a></p>
+</td></tr>
+<!-- NEXT STEPS -->
+<tr><td class="px" style="padding:30px 44px 0;font-family:Inter,Helvetica,Arial,sans-serif;">
+<div style="border-top:1px solid #26252b;padding-top:24px;font-size:14px;font-weight:700;color:#ffffff;">How to get your eBooks</div>
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="margin-top:12px;" width="100%">
+<tr>
+<td style="padding:5px 0;" valign="top" width="34"><div style="width:24px;height:24px;line-height:24px;border-radius:50%;background:#2a2540;color:#d9cffb;font-size:12px;font-weight:800;text-align:center;">1</div></td>
+<td style="padding:7px 0;font-size:13.5px;line-height:1.5;color:#a9a7b0;">{% if event.setPasswordUrl %}Tap Set my password above and choose your password.{% elif event.tempPassword %}Log in with your email and temporary password.{% else %}Log in to UnniClass with your email.{% endif %}</td>
+</tr>
+<tr>
+<td style="padding:5px 0;" valign="top" width="34"><div style="width:24px;height:24px;line-height:24px;border-radius:50%;background:#2a2540;color:#d9cffb;font-size:12px;font-weight:800;text-align:center;">2</div></td>
+<td style="padding:7px 0;font-size:13.5px;line-height:1.5;color:#a9a7b0;">Open <b style="color:#ffffff;">My Page → My eBooks</b>.</td>
+</tr>
+<tr>
+<td style="padding:5px 0;" valign="top" width="34"><div style="width:24px;height:24px;line-height:24px;border-radius:50%;background:#2a2540;color:#d9cffb;font-size:12px;font-weight:800;text-align:center;">3</div></td>
+<td style="padding:7px 0;font-size:13.5px;line-height:1.5;color:#a9a7b0;">Download any of the PDFs, on your phone, tablet, or laptop.</td>
+</tr>
+</table>
+</td></tr>
+<!-- COUPON -->
+<tr><td class="px" style="padding:28px 44px 0;">
+<table bgcolor="#ecdff8" border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-radius:16px;background:#ecdff8;background-image:linear-gradient(115deg,#f9d9ef 0%,#e7defd 50%,#d6defb 100%);font-family:Inter,Helvetica,Arial,sans-serif;" width="100%">
+<tr>
+<td align="center" class="stack tk-l" style="padding:20px 8px;border-right:2px dashed #b9b0dc;color:#3b2f73;" valign="middle" width="150"><a href="https://unniclass.com/classes/complete-collection" style="color:#3b2f73;text-decoration:none;display:block;" target="_blank"><span style="font-size:52px;line-height:1;font-weight:900;letter-spacing:-.04em;">41</span><span style="font-size:22px;font-weight:800;">%</span>
+<div style="font-size:12px;font-weight:800;letter-spacing:.14em;margin-top:2px;">OFF</div></a>
+</td>
+<td class="stack tk-r" style="padding:18px 22px;color:#3b2f73;" valign="middle">
+<a href="https://unniclass.com/classes/complete-collection" style="color:#3b2f73;text-decoration:none;display:block;" target="_blank"><div style="font-size:11px;font-weight:700;letter-spacing:.12em;opacity:.7;">EBOOK BUYERS ONLY</div>
+<div style="margin-top:4px;font-size:16px;font-weight:800;line-height:1.3;">UnniClass class coupon</div></a>
+<table border="0" cellpadding="0" cellspacing="0" class="tk-btn" role="presentation" style="margin-top:10px;"><tr>
+<td bgcolor="#3b2f73" style="border-radius:999px;background:#3b2f73;padding:8px 16px;font-size:13px;font-weight:800;color:#ffffff;"><a href="https://unniclass.com/classes/complete-collection" style="color:#ffffff;text-decoration:none;display:inline-block;" target="_blank">Claim 41% off →</a></td>
+</tr></table>
+</td>
+</tr>
+</table>
+</td></tr>
+<!-- FOOTER -->
+<tr><td align="center" class="px" style="padding:36px 44px 34px;font-family:Inter,Helvetica,Arial,sans-serif;">
+<div style="border-top:1px solid #26252b;padding-top:26px;font-size:13px;line-height:1.6;color:#8d8b94;">
+        Questions? <a href="mailto:support@unniclass.com" style="color:#d9cffb;">support@unniclass.com</a><br/>
+        We reply within 24 hours on business days.
+      </div>
+<img alt="UnniClass" src="https://cdn.klaviyomail.com/company/VsRJxS/images/1188ac28-e36b-41d0-853b-0eec03c03036.png" style="display:block;margin:22px auto 0;width:96px;height:auto;border:0;opacity:.6;" width="96"/>
+<div style="margin-top:14px;font-size:11px;line-height:1.6;color:#5f5d66;">
+        You’re receiving this email because you made a purchase at UnniClass.<br/>
+        Titan Global Platforms, Inc. · ©2026 UNNI CLASS. All rights reserved.<br/>
+<span style="color:#77757e;">{% unsubscribe %}</span>
+</div>
+</td></tr>
+</table>
+</td></tr>
+</table>
+{% else %}
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">
+      Your enrollment is complete. Begin whenever you're ready.
+    </div>
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="background-color:#F2EDE6;margin:0;padding:0;" width="100%">
+<tr>
+<td align="center" style="padding:40px 16px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:600px;max-width:600px;background-color:#F8F6F1;" width="600">
+<tr>
+<td align="center" style="padding:44px 48px 0 48px;">
+<p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:22px;letter-spacing:6px;color:#111111;text-transform:uppercase;">
+                  UnniClass
+                </p>
+<p style="margin:10px 0 0 0;font-family:Georgia,'Times New Roman',serif;font-size:11px;letter-spacing:3px;color:#D4A853;text-transform:uppercase;">
+                  K-Beauty Studies
+                </p>
+</td>
+</tr>
+<tr>
+<td style="padding:34px 48px 0 48px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tr>
+<td style="border-top:1px solid #E4DCD0;font-size:0;line-height:0;">
+                       
+                    </td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td style="padding:36px 48px 0 48px;">
+<p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:30px;line-height:1.35;color:#111111;">
+                  Your seat is<br/>ready.
+                </p>
+<p style="margin:20px 0 0 0;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:15px;line-height:1.85;color:#4A443C;">
+                  {% if first_name %}{{ first_name }}, {% endif %}your payment went through.<br/>
+                  There is no rush. The class will be waiting whenever you are.
+                </p>
+</td>
+</tr>
+<tr>
+<td style="padding:32px 48px 0 48px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="background-color:#F2EDE6;" width="100%">
+<tr>
+<td style="padding:26px 26px 8px 26px;">
+<p style="margin:0;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:10px;letter-spacing:2px;color:#8A8175;text-transform:uppercase;">
+                        Course
+                      </p>
+<p style="margin:6px 0 0 0;font-family:Georgia,'Times New Roman',serif;font-size:19px;line-height:1.5;color:#111111;">
+                        {{ event.courseTitle|default:"UnniClass enrollment" }}
+                      </p>
+</td>
+</tr>
+<tr>
+<td style="padding:14px 26px 0 26px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tr>
+<td style="border-top:1px solid #E4DCD0;font-size:0;line-height:0;">
+                             
+                          </td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td style="padding:16px 26px 0 26px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tr>
+<td style="padding-bottom:14px;" valign="top" width="50%">
+<p style="margin:0;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:10px;letter-spacing:2px;color:#8A8175;text-transform:uppercase;">
+                              Amount
+                            </p>
+<p style="margin:5px 0 0 0;font-family:Georgia,'Times New Roman',serif;font-size:17px;color:#111111;">
+                              {{ event.amount|floatformat:2 }} {{ event.currency|default:"USD" }}
+                            </p>
+</td>
+<td style="padding-bottom:14px;" valign="top" width="50%">
+<p style="margin:0;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:10px;letter-spacing:2px;color:#8A8175;text-transform:uppercase;">
+                              Payment
+                            </p>
+<p style="margin:5px 0 0 0;font-family:Georgia,'Times New Roman',serif;font-size:17px;color:#111111;">
+                              {{ event.paymentMethod|default:"PayPal"|title }}
+                            </p>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="padding-bottom:22px;" valign="top">
+<p style="margin:0;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:10px;letter-spacing:2px;color:#8A8175;text-transform:uppercase;">
+                              Order No.
+                            </p>
+<p style="margin:5px 0 0 0;font-family:'Courier New',Courier,monospace;font-size:13px;color:#4A443C;word-break:break-all;">
+                              {{ event.orderId|default:"—" }}
+                            </p>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+            {% if event.setPasswordUrl %}
+<tr><td style="padding:32px 48px 0 48px;">
+<table cellpadding="0" cellspacing="0" role="presentation" width="100%"><tr><td style="background:#FBF3E3;border-radius:12px;padding:20px 24px;">
+<p style="margin:0 0 6px 0;font-family:-apple-system,Arial,sans-serif;font-size:10px;letter-spacing:2px;color:#8A6A1E;text-transform:uppercase;">Your account</p>
+<p style="margin:0 0 14px 0;font-family:-apple-system,Arial,sans-serif;font-size:14px;line-height:1.6;color:#4A443C;">Your account is ready. Choose a password to finish setting it up.</p>
+<table cellpadding="0" cellspacing="0" role="presentation"><tr><td style="border-radius:999px;background:#4A443C;"><a href="{{ event.setPasswordUrl }}" style="display:inline-block;padding:11px 22px;font-family:-apple-system,Arial,sans-serif;font-size:14px;font-weight:700;color:#ffffff;text-decoration:none;">Set my password</a></td></tr></table>
+<p style="margin:12px 0 0 0;font-family:-apple-system,Arial,sans-serif;font-size:12px;line-height:1.6;color:#6F6658;">This link works for 7 days. If it expires, use Forgot password on the login page.</p>
+</td></tr></table>
+</td></tr>
+{% elif event.tempPassword %}
+<tr><td style="padding:32px 48px 0 48px;">
+<table cellpadding="0" cellspacing="0" role="presentation" width="100%"><tr><td style="background:#FBF3E3;border-radius:12px;padding:20px 24px;">
+<p style="margin:0 0 6px 0;font-family:-apple-system,Arial,sans-serif;font-size:10px;letter-spacing:2px;color:#8A6A1E;text-transform:uppercase;">Temporary password</p>
+<p style="margin:0 0 10px 0;font-family:Courier New,monospace;font-size:22px;letter-spacing:2px;color:#4A443C;">{{ event.tempPassword }}</p>
+<p style="margin:0;font-family:-apple-system,Arial,sans-serif;font-size:13px;line-height:1.6;color:#6F6658;">Use this password to <a href="{{ event.loginUrl|default:'https://unniclass.com/login' }}" style="color:#8A6A1E;">log in</a>, then set your own password from My Page.</p>
+</td></tr></table>
+</td></tr>
+{% endif %}
+            <tr>
+<td align="center" style="padding:36px 48px 0 48px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation">
+<tr>
+<td align="center" bgcolor="#111111" style="background-color:#111111;"> <a href="https://unniclass.com/mypage" style="display:inline-block;padding:17px 46px;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:13px;letter-spacing:2px;color:#F8F6F1;text-decoration:none;text-transform:uppercase;" target="_blank">Start learning</a>
+</td>
+</tr>
+</table>
+<p style="margin:14px 0 0 0;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:12px;line-height:1.7;color:#8A8175;">
+                  You can revisit it anytime from your account.
+                </p>
+</td>
+</tr>
+<tr>
+<td style="padding:36px 48px 0 48px;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+<tr>
+<td style="border-top:1px solid #E4DCD0;font-size:0;line-height:0;">
+                       
+                    </td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td align="center" style="padding:26px 48px 44px 48px;">
+<p style="margin:0;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:12px;line-height:1.9;color:#8A8175;">
+                  Questions?
+                  <a href="mailto:support@unniclass.com" style="color:#111111;text-decoration:underline;">support@unniclass.com</a><br/>
+                  We reply within 24 hours on business days.
+                </p>
+<p style="margin:20px 0 0 0;font-family:Georgia,'Times New Roman',serif;font-size:11px;letter-spacing:4px;color:#C4BBAD;text-transform:uppercase;">
+                  UnniClass
+                </p>
+<p style="margin:8px 0 0 0;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:11px;line-height:1.7;color:#C4BBAD;">
+                  This is a transactional message confirming your order.<br/>
+                  {% unsubscribe %}
+                </p>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+{% endif %}
+
+{% endif %}</body></html>
